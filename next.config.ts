@@ -14,6 +14,32 @@ const nextConfig: NextConfig = {
     outputFileTracingIncludes: {
         "*": ["./instrumentation.ts"],
     },
+    // CORS headers configuration for API routes
+    async headers() {
+        return [
+            {
+                source: "/api/:path*",
+                headers: [
+                    {
+                        key: "Access-Control-Allow-Origin",
+                        value: "*",
+                    },
+                    {
+                        key: "Access-Control-Allow-Methods",
+                        value: "GET, POST, PUT, DELETE, OPTIONS",
+                    },
+                    {
+                        key: "Access-Control-Allow-Headers",
+                        value: "Content-Type, Authorization, X-Requested-With, x-access-code, x-ai-provider, x-ai-base-url, x-ai-api-key, x-ai-model, x-selected-model-id, x-minimal-style",
+                    },
+                    {
+                        key: "Access-Control-Max-Age",
+                        value: "86400",
+                    },
+                ],
+            },
+        ]
+    },
 }
 
 export default nextConfig

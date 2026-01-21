@@ -813,6 +813,22 @@ async function safeHandler(req: Request): Promise<Response> {
 // Wrap with Langfuse observe (if configured)
 const observedHandler = wrapWithObserve(safeHandler)
 
+// Helper to add CORS headers to response
+function addCorsHeaders(response: Response): Response {
+    const newResponse = new Response(response.body, response)
+    newResponse.headers.set('Access-Control-Allow-Origin', '*')
+    newResponse.headers.set('Access-Control-Allow-Methods', 'POST, GET, OPTIONS, PUT, DELETE')
+    newResponse.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-access-code, x-ai-provider, x-ai-base-url, x-ai-api-key, x-ai-model, x-selected-model-id, x-minimal-style')
+    newResponse.headers.set('Access-Control-Max-Age', '86400')
+    return newResponse
+}
+
 export async function POST(req: Request) {
-    return observedHandler(req)
+    const response = await observedHandler(req)
+    return addCorsHeaders(response)
+}
+
+export async function OPTIONS() {
+    const response = new Response(null, { status: 200 })
+    return addCorsHeaders(response)
 }
